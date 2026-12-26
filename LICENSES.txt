@@ -1,0 +1,14 @@
+Speak Chinese uses these open components:
+
+Hanzi Writer 3.7.3 (app/hanzi-writer.min.js)
+  MIT License. Copyright (c) 2014 David Chanin
+  https://github.com/chanind/hanzi-writer
+
+Hanzi Writer Data 2.0.1 (app/strokes.js, 55 characters)
+  Derived from Make Me a Hanzi and the Arphic PL KaitiM and UKai fonts.
+  Copyright (c) 1999 Arphic Technology Co., Ltd. Arphic Public License, full text in ARPHICPL.TXT.
+  https://github.com/chanind/hanzi-writer-data
+
+Computer-generated voices (app/audio)
+  Kokoro multi-language model v1.1, Apache License 2.0.
+  Matcha-TTS model trained on the Baker (DataBaker) Chinese speech corpus, which is offered for non-commercial use.

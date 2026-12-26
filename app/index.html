@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chinese speaking practice</title>
+<meta name="claude:search" content="A Chinese speaking and listening practice app for ten beginner lessons and a final oral exam. Tap a word or sentence to hear it, with pinyin, Chinese characters and English. Includes cartoon dialogue scenes, flashcards, quizzes, sentence building, voice recording and stroke-order writing.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Speak Chinese">
+<meta name="theme-color" content="#d8361f">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1c1b20;--soft:#605e68;--field:#f3f3f5;--line:#dedde2;--red:#d8361f;--redbg:#d8361f;--redink:#ffffff;--sun:#ffc93c;--teal:#0b7a75;--tealbg:#d9f2ef;--ok:#197a3d;--okbg:#dcf5e4;--nobg:#ffe1dc;--t1:#d1341f;--t2:#b25d00;--t3:#1a7f43;--t4:#1f5fd0;--t0:#77747f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17181c;--ink:#f3f1ee;--soft:#b3b0b8;--field:#24262c;--line:#393b43;--red:#ff6a4f;--teal:#4fd0c7;--tealbg:#133c3a;--ok:#62d58a;--okbg:#173a25;--nobg:#4b1f19;--t1:#ff8069;--t2:#ffb454;--t3:#6fdc96;--t4:#86b2ff;--t0:#a5a2ab}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17181c;--ink:#f3f1ee;--soft:#b3b0b8;--field:#24262c;--line:#393b43;--red:#ff6a4f;--teal:#4fd0c7;--tealbg:#133c3a;--ok:#62d58a;--okbg:#173a25;--nobg:#4b1f19;--t1:#ff8069;--t2:#ffb454;--t3:#6fdc96;--t4:#86b2ff;--t0:#a5a2ab}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;text-align:inherit}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h1,h2,h3,p{margin:0}h2{font-size:21px;line-height:1.2}h3{font-size:17px}
+main{max-width:720px;margin:0 auto;padding:0 16px 110px}
+.py{font-weight:600}.hz{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Roboto,sans-serif}
+.s1{color:var(--t1)}.s2{color:var(--t2)}.s3{color:var(--t3)}.s4{color:var(--t4)}.s0{color:var(--t0)}.plain .s1,.plain .s2,.plain .s3,.plain .s4,.plain .s0{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* bars */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:6px;min-height:56px;margin:0 -16px;padding:4px 8px 4px 16px;border-bottom:1px solid var(--line)}
+.top h1{font-size:19px;line-height:1.2;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}.ic svg{width:24px;height:24px}.ic:active{background:var(--field)}
+nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center}
+nav a{flex:1;max-width:144px;min-height:62px;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--soft);text-decoration:none;font-size:13px}
+nav svg{width:25px;height:25px}nav a.on{color:var(--red);font-weight:700}
+/* home */
+.hero{margin:0 -16px;background:var(--redbg);color:var(--redink);padding:18px 16px 0;overflow:hidden}
+.hero h1{font-size:34px;line-height:1.05;max-width:12em}.hero p{margin-top:6px;opacity:.95}
+.hero .go{display:inline-flex;align-items:center;gap:8px;margin:14px 0 4px;min-height:48px;padding:0 20px;border-radius:24px;background:var(--sun);color:#1c1b20;font-weight:700}
+.hero .go svg{width:20px;height:20px}.hero .stage{display:block;width:calc(100% + 32px);margin:4px -16px 0}
+.exam{display:flex;gap:14px;align-items:center;width:100%;margin:18px 0 8px;padding:16px;border-radius:18px;background:var(--sun);color:#1c1b20}
+.exam b{font-size:19px;line-height:1.2;display:block}.exam .big{font-size:38px;font-weight:800;line-height:1}
+.head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 8px}
+.les{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:12px;align-items:center;width:100%;padding:12px 0;border-bottom:1px solid var(--line)}
+.les .num{width:52px;height:52px;border-radius:14px;background:var(--field);display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--red)}
+.les .hz{font-size:20px;line-height:1.25}.les .py{font-size:14px;line-height:1.3}.les .en{font-size:14px;color:var(--soft)}
+.ring{width:40px;height:40px}.ring text{font-size:11px;font-weight:700;fill:var(--soft)}
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:10px 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--field);font-weight:600}.chip.on{background:var(--ink);color:var(--bg)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+/* rows */
+.sec{margin:22px 0 4px}.sec p{color:var(--soft);margin-top:4px}
+.row{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.say{flex:1;padding:12px 0;display:block}.say .py{font-size:17px;line-height:1.35}.say .hz{font-size:25px;line-height:1.35}.say .en{color:var(--soft)}
+.row.play{background:var(--tealbg);margin:0 -16px;padding:0 16px}.row .ic{color:var(--teal)}.row .star{color:var(--soft)}.row .star.on{color:#e29b00}
+.hidepy .row .py,.hideen .row .en,.hidehz .row .hz{filter:blur(7px)}.row.show .py,.row.show .en,.row.show .hz{filter:none!important}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:0 16px}
+.words .say .hz{font-size:28px}
+/* cards */
+.dlgs{display:grid;gap:16px;margin-top:14px}.dcard{display:block;padding:0;width:100%;border-radius:18px;overflow:hidden;background:var(--field)}
+.dcard svg{display:block;width:100%}.dcard div{padding:12px 16px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}.dcard small{color:var(--soft);font-size:14px;display:block}
+.pill{flex:none;width:46px;height:46px;border-radius:50%;background:var(--redbg);color:#fff;display:grid;place-items:center}.pill svg{width:22px;height:22px}
+.modes{display:grid;gap:10px;margin-top:14px}.mode{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:18px;background:var(--field);width:100%}
+.mode i{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--redbg);color:#fff}.mode i svg{width:27px;height:27px}.mode b{font-size:18px;display:block}.mode b{color:var(--ink)}.mode span{color:var(--soft)}
+.btn{min-height:50px;padding:0 22px;border-radius:25px;background:var(--redbg);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn svg{width:22px;height:22px;flex:none}.btn.q{background:var(--field);color:var(--ink)}.btn.t{background:var(--tealbg);color:var(--teal)}.btn[disabled]{opacity:.4}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt{margin-top:14px}.ctr{text-align:center}
+/* player */
+.player .stage{display:block;width:calc(100% + 32px);margin:0 -16px;background:var(--field)}
+.bub{margin:-26px 0 0;position:relative;background:var(--bg);border:2px solid var(--ink);border-radius:20px;padding:14px 16px;min-height:142px}
+.bub b{display:block;font-size:14px;color:var(--teal)}.bub .py{font-size:19px;line-height:1.35}.bub .hz{font-size:27px;line-height:1.35}.bub .en{color:var(--soft);font-size:17px}
+.bub.you{border-color:var(--redbg);border-width:3px}.bub.you b{color:var(--red)}
+.ctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}.ctl .ic{background:var(--field);border-radius:50%;width:50px;height:50px}.ctl .pp{width:68px;height:68px;background:var(--redbg);color:#fff}.ctl .pp svg{width:32px;height:32px}
+.dots{display:flex;gap:4px;margin:14px 0 2px}.dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--redbg)}
+.cast{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* quiz */
+.card{margin-top:14px;border-radius:22px;background:var(--field);min-height:290px;padding:22px 18px;display:grid;align-content:center;justify-items:center;text-align:center;gap:6px;width:100%}
+.card .hz{font-size:44px;line-height:1.25}.card .py{font-size:25px;line-height:1.3}.card .en{font-size:19px;color:var(--soft)}.card.long .hz{font-size:30px}.card.long .py{font-size:20px}
+.opts{display:grid;gap:10px;margin-top:14px}.opt{min-height:62px;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg)}
+.opt .hz{font-size:22px;line-height:1.3}.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--red);background:var(--nobg)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--redbg)}
+.tray{min-height:128px;border-radius:18px;background:var(--field);padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;margin-top:12px}
+.tile{min-height:58px;padding:5px 13px;border-radius:14px;background:var(--bg);border:2px solid var(--line);text-align:center;line-height:1.25}.tile small{display:block;font-size:14px}.tile .hz{font-size:22px}.tile.used{visibility:hidden}
+.score{font-size:64px;font-weight:800;color:var(--red);line-height:1}
+textarea,input[type=search]{width:100%;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:12px;font-size:17px;min-height:50px}
+.note{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--tealbg)}
+.box{display:grid;place-items:center;margin:16px auto 0;width:min(100%,320px);aspect-ratio:1;position:relative;background:var(--field);border-radius:18px}
+.box svg{position:relative}.chg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chg button{width:54px;height:54px;border-radius:14px;background:var(--field);font-size:28px;display:grid;place-items:center}.chg button.on{background:var(--redbg);color:#fff}
+.toast{position:fixed;inset:auto 16px 78px;z-index:9;margin:auto;max-width:480px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;text-align:center}
+/* cartoon */
+.v1,.v2,.v3{display:none}.m1 .v1,.m2 .v2,.m3 .v3{display:inline}.m1 .v0,.m2 .v0,.m3 .v0{display:none}
+.lift{transform:rotate(112deg);transition:transform .35s ease}.talk .lift{transform:rotate(0);animation:gest 1.5s infinite alternate ease-in-out}
+.headg{transform-box:fill-box;transform-origin:50% 90%;animation:idle 4s infinite alternate ease-in-out}.talk .headg{animation:nod .85s infinite alternate ease-in-out}
+.body{animation:breathe 2.4s infinite alternate ease-in-out}.eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.3s infinite}.p+.p .eyes{animation-delay:1.7s}
+@keyframes gest{0%{transform:rotate(14deg)}50%{transform:rotate(-16deg)}100%{transform:rotate(4deg)}}@keyframes idle{from{transform:rotate(-.8deg)}to{transform:rotate(1.4deg)}}@keyframes nod{0%{transform:rotate(-1.6deg)}60%{transform:rotate(2.6deg)}100%{transform:rotate(.6deg)}}@keyframes breathe{to{transform:translateY(1.6px)}}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.car{animation:road 1.1s infinite linear}@keyframes road{to{transform:translateX(-60px)}}
+</style>
+</head>
+<body>
+<main id="app"><h1>Chinese speaking practice</h1><p>Loading the lessons …</p></main>
+<nav id="nav"></nav>
+<script src="data.js"></script>
+<script src="hanzi-writer.min.js"></script>
+<script src="strokes.js"></script>
+<script src="cartoon.js"></script>
+<script src="app.js"></script>
+<script>
+// Work offline once installed (web version only)
+if('serviceWorker'in navigator&&/\/app\//.test(location.pathname)&&location.protocol=='https:'||location.hostname=='127.0.0.1'){
+ navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(()=>navigator.serviceWorker.ready).then(r=>{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)r.active.postMessage('voices')}).catch(()=>{});
+}
+</script>
+</body>
+</html>

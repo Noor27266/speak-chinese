@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Speak Chinese 说汉语</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free listening and speaking practice for beginner Chinese. Works on iPhone, Android, Windows and Mac.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Speak Chinese"><meta name="theme-color" content="#d8361f">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#d8361f;color:#1c1b20;font:17px/1.5 system-ui,-apple-system,Roboto,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+header{color:#fff;max-width:1080px;margin:auto;padding:32px 20px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:end}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.02;margin:0}header p{font-size:19px;margin:12px 0 20px;max-width:30em}#art svg{display:block;width:100%;border-radius:24px 24px 0 0}
+main{background:#fff}main>div{max-width:760px;margin:auto;padding:30px 20px 60px}h2{font-size:26px;line-height:1.15;margin:0 0 14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}button,.b{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:26px;min-height:52px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#1c1b20;background:#f3f3f5}
+.tabs button{padding:0 6px;border-radius:14px}.tabs .on{background:#1c1b20;color:#fff}.b.y{background:#ffc93c}.b.r,button.r{background:#d8361f;color:#fff}
+ol{padding:0;margin:0;list-style:none;counter-reset:a}li{counter-increment:a;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #dedde2}li:before{content:counter(a);width:40px;height:40px;border-radius:12px;background:#ffc93c;display:grid;place-items:center;font-weight:800;font-size:19px}li span{align-self:center}
+.ico{width:24px;height:24px;vertical-align:-5px;color:#1f5fd0}.m{margin-top:18px}.s{color:#605e68;font-size:16px}section[hidden],#wx[hidden],#go[hidden]{display:none}
+#wx{position:fixed;inset:0;z-index:9;background:#1c1b20;color:#fff;padding:26px;font-size:22px;line-height:1.45}#wx b{color:#ffc93c}#wx svg{display:block;width:90px;margin:0 0 20px auto}#wx button{margin-top:26px}
+:focus-visible{outline:3px solid #0b7a75;outline-offset:3px}@media(max-width:700px){header{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:24px}.tabs button{font-size:15px}}
+/* cartoon */
+.v1,.v2,.v3{display:none}.m1 .v1,.m2 .v2,.m3 .v3{display:inline}.m1 .v0,.m2 .v0,.m3 .v0{display:none}
+.lift{transform:rotate(112deg);transition:transform .35s ease}.talk .lift{transform:rotate(0);animation:gest 1.5s infinite alternate ease-in-out}
+.headg{transform-box:fill-box;transform-origin:50% 90%;animation:idle 4s infinite alternate ease-in-out}.talk .headg{animation:nod .85s infinite alternate ease-in-out}
+.body{animation:breathe 2.4s infinite alternate ease-in-out}.eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.3s infinite}.p+.p .eyes{animation-delay:1.7s}
+@keyframes gest{0%{transform:rotate(14deg)}50%{transform:rotate(-16deg)}100%{transform:rotate(4deg)}}@keyframes idle{from{transform:rotate(-.8deg)}to{transform:rotate(1.4deg)}}@keyframes nod{0%{transform:rotate(-1.6deg)}60%{transform:rotate(2.6deg)}100%{transform:rotate(.6deg)}}@keyframes breathe{to{transform:translateY(1.6px)}}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.car{animation:road 1.1s infinite linear}@keyframes road{to{transform:translateX(-60px)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><div><h1>Speak Chinese<br>说汉语</h1><p>Listen, watch and say it yourself. Pinyin, characters and English for ten beginner lessons and the final oral exam. Free, with no account.</p><p><a class="b y" href="app/index.html">Open it now</a></p></div><div id="art"></div></header>
+<main><div><h2>Install it on your device</h2>
+<div class="tabs" role="tablist"><button data-t="ios">iPhone</button><button data-t="and">Android</button><button data-t="win">Windows</button><button data-t="mac">Mac</button></div>
+<button class="r" id="go" hidden style="width:100%;margin-bottom:16px">Install now</button>
+<section id="ios"><ol><li><span>Open this page in <b>Safari</b>.</span></li><li><span>Tap the <b>Share</b> button <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>. On newer iPhones, tap <b>···</b> first.</span></li><li><span>Choose <b>Add to Home Screen</b> (添加到主屏幕), then <b>Add</b>.</span></li><li><span>Open <b>Speak Chinese</b> from your Home Screen. Stay online for a minute the first time so the voices are saved for offline use.</span></li></ol></section>
+<section id="and"><p><a class="b r" style="width:100%" href="SpeakChinese.apk" download>Download the Android app</a></p><ol><li><span>Open the downloaded file <b>SpeakChinese.apk</b>.</span></li><li><span>If your phone asks, allow your browser to install apps.</span></li><li><span>Tap <b>Install</b>. It works without internet.</span></li></ol></section>
+<section id="win"><ol><li><span>Open this page in <b>Chrome</b> or <b>Edge</b>.</span></li><li><span>Click the <b>install icon</b> at the right end of the address bar.</span></li><li><span>Click <b>Install</b>. The app gets its own window and a Start menu entry.</span></li></ol></section>
+<section id="mac"><ol><li><span>In <b>Safari</b>, choose <b>File</b>, then <b>Add to Dock</b>.</span></li><li><span>In <b>Chrome</b> or <b>Edge</b>, click the <b>install icon</b> in the address bar.</span></li><li><span>Open <b>Speak Chinese</b> from your Dock or Launchpad.</span></li></ol></section>
+<p class="m s">Your progress and recordings stay on your own device. <a href="privacy.html">Privacy</a> · <a href="LICENSES.txt">Licences</a></p></div></main>
+<div id="wx" hidden><svg viewBox="0 0 90 90" fill="none" stroke="#ffc93c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 84C20 50 44 28 78 12M54 8l26 2-6 26"/></svg>WeChat cannot install apps. Tap <b>···</b> at the top right, then <b>Open in browser</b>.<br><br>请点击右上角 <b>···</b>，选择<b>在浏览器打开</b>。<br><button id="wxx">Continue here without installing</button></div>
+<script src="app/cartoon.js"></script>
+<script>
+{const $=i=>document.getElementById(i),u=navigator.userAgent,T=['ios','and','win','mac'];
+const show=t=>{T.forEach(x=>{$(x).hidden=x!=t});document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==t))};
+show(/iPhone|iPad/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1?'ios':/Android|HarmonyOS/i.test(u)?'and':/Mac/.test(u)?'mac':'win');
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));
+$('art').innerHTML=scene('campus',['wenli','xiaoming'],'wenli');
+if(/MicroMessenger/i.test(u))$('wx').hidden=false;$('wxx').onclick=()=>$('wx').hidden=true;
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('go').hidden=false});$('go').onclick=async()=>{ask.prompt();await ask.userChoice;$('go').hidden=true};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>
